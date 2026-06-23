@@ -9,6 +9,7 @@ import {
   Microscope, Tag
 } from 'lucide-react';
 import type { Metadata } from 'next';
+import ImageCarousel from './ImageCarousel';
 
 export const revalidate = 600;
 
@@ -54,9 +55,11 @@ export default async function MedicinePage({ params }: MedicinePageProps) {
 
   if (!product) notFound();
 
-  const primaryImage = (product.images || []).find((i: any) => i.isPrimary)?.url
-    || (product.images || [])[0]?.url
-    || null;
+  const images = (product.images || []).map((img: any) => ({
+    url: img.url,
+    alt: img.alt || '',
+    isPrimary: !!img.isPrimary,
+  }));
 
   const categoriesList = product.categories || [];
   const tagsList = product.tags || [];
@@ -126,23 +129,10 @@ export default async function MedicinePage({ params }: MedicinePageProps) {
           <div className="lg:col-span-4 space-y-5">
             {/* Image Box */}
             <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden relative">
-              {primaryImage ? (
-                <div className="aspect-square flex items-center justify-center p-8 bg-gradient-to-br from-slate-50 to-white">
-                  <img
-                    src={primaryImage}
-                    alt={product.name}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="aspect-square flex flex-col items-center justify-center bg-gradient-to-br from-teal-50 to-slate-50 text-slate-300 gap-3">
-                  <Package className="h-16 w-16 text-teal-200" />
-                  <span className="text-xs font-semibold text-slate-400">No Image Available</span>
-                </div>
-              )}
+              <ImageCarousel images={images} productName={product.name} />
 
               {/* Badges */}
-              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
                 {product.prescriptionRequired && (
                   <span className="text-[9px] font-extrabold uppercase px-2 py-1 rounded-lg bg-rose-600 text-white tracking-wide">
                     Rx Only
