@@ -15,19 +15,20 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Mandhana Pharmaceuticals | Trusted Medicine Exporter & Distributor",
+    default: "Mandhana Pharmaceuticals | Nagpur | Pharma Distributor Since 1989",
     template: "%s | Mandhana Pharmaceuticals",
   },
   description:
-    "Mandhana Pharmaceuticals is a leading ISO 9001:2015 & WHO-GMP certified global pharmaceutical distributor, supplying high-quality generic and branded formulations.",
+    "Mandhana Pharmaceuticals, Nagpur – established 1989. WHO-GMP compliant distributor & contract manufacturer of tablets, capsules, ointments, eye/ear drops. Antibiotics, Antifungals, NSAIDs, Cardiovascular & more.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
   alternates: { canonical: "/" },
   keywords: [
-    "pharmaceutical distributor",
-    "medicine exporter",
-    "generic medicines",
-    "WHO-GMP certified",
-    "Mandhana Pharmaceuticals",
+    "Mandhana Pharmaceuticals Nagpur",
+    "pharmaceutical distributor Nagpur",
+    "contract manufacturing pharma",
+    "WHO-GMP certified Maharashtra",
+    "antibiotics antifungals NSAIDs supplier",
+    "tablets capsules ointments manufacturer",
   ],
 };
 

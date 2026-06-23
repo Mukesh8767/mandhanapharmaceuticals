@@ -40,14 +40,15 @@ function ContactFormContent() {
 
       {/* Contact Cards */}
       <div className="lg:col-span-1 space-y-4">
-        {[
+        [
           {
             icon: Building,
             title: 'Head Office',
             content: (
               <p className="text-sm text-slate-500 leading-relaxed">
-                Mandhana House, Near Medical Circle,<br />
-                Jodhpur, Rajasthan – 342003, India
+                H.B. Town, Old Paradi Naka,<br />
+                Nagpur – 440035,<br />
+                Maharashtra, India
               </p>
             ),
           },
@@ -56,11 +57,14 @@ function ContactFormContent() {
             title: 'Call / WhatsApp',
             content: (
               <div className="space-y-1">
-                <a href="tel:+9198290XXXXX" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
-                  +91-98290-XXXXX
+                <a href="tel:+919373196884" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
+                  +91-93731-96884
                 </a>
-                <a href="tel:+91291XXXXXXX" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
-                  +91-291-XXXXXXX
+                <a href="tel:+919403259238" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
+                  +91-94032-59238
+                </a>
+                <a href="tel:+917555770730" className="block text-sm text-slate-500 hover:text-teal-700 transition-colors">
+                  +91-75557-70730 (Office)
                 </a>
               </div>
             ),
@@ -70,11 +74,8 @@ function ContactFormContent() {
             title: 'Email Us',
             content: (
               <div className="space-y-1">
-                <a href="mailto:info@mandhanapharma.com" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
-                  info@mandhanapharma.com
-                </a>
-                <a href="mailto:exports@mandhanapharma.com" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors">
-                  exports@mandhanapharma.com
+                <a href="mailto:mandhanapharmaceuticals1990@gmail.com" className="block text-sm font-semibold text-slate-700 hover:text-teal-700 transition-colors break-all">
+                  mandhanapharmaceuticals1990@gmail.com
                 </a>
               </div>
             ),

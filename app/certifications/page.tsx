@@ -4,34 +4,34 @@ import { ShieldCheck, CheckCircle2, Award, ClipboardCheck, FileText, ChevronRigh
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Certifications & Quality Standards',
-  description: 'View the WHO-GMP, ISO 9001:2015, Drug Distribution Licenses, and compliance credentials of Mandhana Pharmaceuticals.',
+  title: 'Certifications & Licenses | Mandhana Pharmaceuticals Nagpur',
+  description: 'View the Drug Distribution Licenses (20B/MH/NAG/169674, 21B/MH/NAG/169675), GST (27ABFPM0767A1ZU), and WHO-GMP compliance credentials of Mandhana Pharmaceuticals, Nagpur.',
 };
 
 const credentials = [
   {
     title: 'WHO-GMP Compliant Sourcing',
-    desc: 'All formulations sourced exclusively from manufacturers holding valid World Health Organization Good Manufacturing Practices (WHO-GMP) certification.',
+    desc: 'All formulations sourced exclusively from manufacturers holding valid World Health Organization Good Manufacturing Practices (WHO-GMP) certification. Our Total Quality Management system strictly adheres to WHO-GMP regulations.',
     status: 'Verified',
     color: 'teal',
   },
   {
-    title: 'ISO 9001:2015 Certified',
-    desc: 'Our pharmaceutical distribution quality management system is certified under the internationally recognized ISO 9001:2015 framework.',
-    status: 'Active',
-    color: 'teal',
-  },
-  {
-    title: 'Drug Distribution License',
-    desc: 'Issued by State Drug Control Authority of India. Enables legal nationwide sales and global regulatory-compliant exports of all scheduled formulations.',
+    title: 'Drug Distribution License – 20B/MH/NAG/169674',
+    desc: 'Issued by the Drug Control Authority, Maharashtra. License No. 20B/MH/NAG/169674 authorizes retail sale of drugs as per Schedule C & C1 and Schedule H.',
     status: 'Licensed',
     color: 'blue',
   },
   {
-    title: 'IEC – Import Export Code',
-    desc: 'Registered with DGFT (Director General of Foreign Trade), Ministry of Commerce & Industry, Government of India. Active for global pharmaceutical trade.',
-    status: 'Active',
+    title: 'Drug Distribution License – 21B/MH/NAG/169675',
+    desc: 'Issued by the Drug Control Authority, Maharashtra. License No. 21B/MH/NAG/169675 authorizes wholesale distribution of scheduled pharmaceutical formulations.',
+    status: 'Licensed',
     color: 'blue',
+  },
+  {
+    title: 'GST Registration – 27ABFPM0767A1ZU',
+    desc: 'Registered under the Goods & Services Tax Act. GSTIN: 27ABFPM0767A1ZU. State code 27 (Maharashtra). All invoices issued with valid GST compliance.',
+    status: 'Active',
+    color: 'teal',
   },
 ];
 

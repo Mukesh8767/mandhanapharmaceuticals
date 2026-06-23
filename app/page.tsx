@@ -52,18 +52,18 @@ export default async function Home() {
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-300 text-xs font-semibold tracking-wide">
             <ShieldCheck className="h-3.5 w-3.5" />
-            WHO-GMP & ISO 9001:2015 Certified Distributor
+            WHO-GMP Compliant Distributor &amp; Contract Manufacturer · Est. 1989 · Nagpur
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Trusted Global Exporter of
+            Trusted Pharma Distributor
             <span className="block mt-1" style={{ background: 'linear-gradient(90deg, #5eead4, #22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Pharmaceutical Formulations
+              Since 1989, Nagpur
             </span>
           </h1>
 
           <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
-            Supplying high-quality generic medicines, APIs, and branded formulations to 30+ countries. Fully WHO-GMP compliant with complete dossier support.
+            Supplying high-quality Antibiotics, Antifungals, NSAIDs, Cardiovascular, Gastrointestinal &amp; Dermal formulations — tablets, capsules, ointments, eye/ear drops — across India and globally.
           </p>
 
           {/* Search */}
@@ -111,9 +111,9 @@ export default async function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: 'Pharmaceutical Products', value: `${totalProducts.toLocaleString()}+`, icon: '💊' },
-              { label: 'Countries Exported', value: '30+', icon: '🌍' },
-              { label: 'Quality Certifications', value: 'WHO-GMP', icon: '✅' },
-              { label: 'Support Availability', value: '24 / 7', icon: '📞' },
+              { label: 'Years in Business', value: '35+', icon: '🏆' },
+              { label: 'WHO-GMP Compliant', value: 'Since 1989', icon: '✅' },
+              { label: 'Support Availability', value: '6 Days/Wk', icon: '📞' },
             ].map(({ label, value, icon }) => (
               <div key={label} className="stat-box">
                 <div className="text-2xl mb-2">{icon}</div>
@@ -134,7 +134,7 @@ export default async function Home() {
               Serving Domestic & Global Markets
             </h2>
             <p className="mt-3 text-slate-500 text-sm leading-relaxed">
-              Dedicated divisions for high-volume domestic supply chains and international regulatory-compliant pharmaceutical exports.
+              Dedicated divisions for high-volume domestic supply chains across Maharashtra &amp; India, and international regulatory-compliant pharmaceutical distribution.
             </p>
           </div>
 
@@ -149,10 +149,10 @@ export default async function Home() {
                 </div>
               </div>
               <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                Supplying trusted medical formulations across Indian states to retail chains, wholesalers, and institutional buyers with 100% regulatory compliance.
+                Supplying trusted medical formulations across India — Nagpur, Maharashtra and pan-India — to retail pharmacies, wholesalers, hospitals and institutional buyers with 100% regulatory compliance.
               </p>
               <ul className="space-y-2.5 mb-8">
-                {['Pan-India distribution network', 'Tie-ups with top Indian manufacturers', 'Fast, reliable logistics'].map(item => (
+                {['Pan-India distribution network', 'D.L. No.: 20B &amp; 21B MH/NAG licensed', 'Tablets, capsules, ointments &amp; drops'].map(item => (
                   <li key={item} className="flex items-center gap-2.5 text-sm text-slate-600">
                     <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
                     {item}

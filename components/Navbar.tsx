@@ -63,14 +63,14 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 font-medium">
-              <Shield className="h-3 w-3" /> ISO 9001:2015 & WHO-GMP Certified Distributor
+              <Shield className="h-3 w-3" /> WHO-GMP Compliant | Est. 1989 | Nagpur, Maharashtra
             </span>
             <span className="flex items-center gap-1.5 text-teal-100">
-              <Globe className="h-3 w-3" /> Exporting to 30+ Countries
+              <Globe className="h-3 w-3" /> D.L. No.: 20B/MH/NAG/169674 &amp; 21B/MH/NAG/169675
             </span>
           </div>
-          <a href="tel:+919829000000" className="flex items-center gap-1.5 font-medium hover:text-teal-100 transition-colors">
-            <Phone className="h-3 w-3" /> +91-98290-XXXXX
+          <a href="tel:+919373196884" className="flex items-center gap-1.5 font-medium hover:text-teal-100 transition-colors">
+            <Phone className="h-3 w-3" /> +91-93731-96884
           </a>
         </div>
       </div>
