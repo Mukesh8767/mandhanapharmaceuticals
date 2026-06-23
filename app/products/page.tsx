@@ -3,6 +3,7 @@ import Link from 'next/link';
 import dbConnect from '@/lib/db';
 import { Product, Category, ProductStatus, ProductScope } from '@/lib/models';
 import { Search, Filter, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
+import ProductCard from '@/components/ProductCard';
 
 export const revalidate = 60;
 
@@ -256,68 +257,22 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {(products as any[]).map((product) => {
-                  const catNames = (product.categories as any[]).map((c: any) => c.name).join(', ');
-                  return (
-                    <div
-                      key={product.slug}
-                      className="bg-white rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md hover:shadow-teal-500/8 transition-all flex flex-col overflow-hidden group"
-                    >
-                      <div className="p-5 flex-1 space-y-3">
-                        {/* Top row: manufacturer + type */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md uppercase tracking-wide truncate max-w-[160px]">
-                            {product.manufacturer || 'Mandhana Pharma'}
-                          </span>
-                          <span className="text-[10px] font-semibold text-slate-400 uppercase bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-md tracking-wide capitalize shrink-0">
-                            {product.productType}
-                          </span>
-                        </div>
-
-                        {/* Name */}
-                        <h3 className="font-bold text-slate-900 text-sm leading-snug group-hover:text-teal-700 transition-colors line-clamp-2">
-                          <Link href={`/medicine/${product.slug}`}>{product.name}</Link>
-                        </h3>
-
-                        {/* Composition */}
-                        {product.composition && (
-                          <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">{product.composition}</p>
-                        )}
-
-                        {/* Category chips */}
-                        {catNames && (
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            {(product.categories as any[]).slice(0, 2).map((c: any) => (
-                              <Link
-                                key={c.slug}
-                                href={`/category/${c.slug}`}
-                                className="text-[10px] font-semibold text-slate-500 bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-md capitalize hover:text-teal-600 hover:border-teal-100 hover:bg-teal-50 transition-colors"
-                              >
-                                {c.name}
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Footer actions */}
-                      <div className="px-5 pb-4 flex gap-2">
-                        <Link
-                          href={`/medicine/${product.slug}`}
-                          className="flex-1 text-center py-2 text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors"
-                        >
-                          View Details
-                        </Link>
-                        <Link
-                          href={`/contact?inquiry=${product.slug}`}
-                          className="flex-1 text-center py-2 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl transition-colors"
-                        >
-                          Get Quote
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
+                {(products as any[]).map((product) => (
+                  <ProductCard
+                    key={product.slug}
+                    slug={product.slug}
+                    name={product.name}
+                    manufacturer={product.manufacturer}
+                    productType={product.productType}
+                    composition={product.composition}
+                    categories={(product.categories as any[]).map((c: any) => ({ slug: c.slug, name: c.name }))}
+                    images={(product.images || []).map((img: any) => ({
+                      url: img.url,
+                      alt: img.alt || '',
+                      isPrimary: img.isPrimary || false,
+                    }))}
+                  />
+                ))}
               </div>
             )}
 

@@ -37,29 +37,13 @@ export default async function Home() {
     <div className="flex flex-col min-h-screen">
 
       {/* ── HERO ── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 py-24 md:py-32 text-white">
-        {/* Decorative blobs */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-        </div>
-        {/* Dot grid pattern */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '32px 32px' }}
-        />
+      <section className="relative overflow-hidden py-24 md:py-32 text-white" style={{ backgroundImage: 'url(/heroimage1.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
+        {/* Clean dark overlay — no blur, no blobs */}
+        <div className="pointer-events-none absolute inset-0" style={{ background: 'rgba(10, 25, 35, 0.62)' }} />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-300 text-xs font-semibold tracking-wide">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            WHO-GMP Compliant Distributor &amp; Contract Manufacturer · Est. 1989 · Nagpur
-          </div>
-
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Trusted Pharma Distributor
-            <span className="block mt-1" style={{ background: 'linear-gradient(90deg, #5eead4, #22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Since 1989, Nagpur
-            </span>
+            Mandhana Pharmaceuticals
           </h1>
 
           <p className="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
