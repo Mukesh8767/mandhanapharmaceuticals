@@ -40,7 +40,7 @@ function ContactFormContent() {
 
       {/* Contact Cards */}
       <div className="lg:col-span-1 space-y-4">
-        [
+        {[
           {
             icon: Building,
             title: 'Head Office',
