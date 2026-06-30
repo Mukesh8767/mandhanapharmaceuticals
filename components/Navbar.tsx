@@ -54,9 +54,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white transition-all duration-300 ${
-        scrolled ? 'shadow-md border-b border-slate-100' : 'border-b border-slate-100'
-      }`}
+      className={`sticky top-0 z-50 w-full bg-white transition-all duration-300 ${scrolled ? 'shadow-md border-b border-slate-100' : 'border-b border-slate-100'
+        }`}
     >
       {/* Top announcement bar */}
       <div className="bg-teal-700 text-white text-xs py-2 px-4 hidden md:block">
@@ -64,9 +63,6 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 font-medium">
               <Shield className="h-3 w-3" /> WHO-GMP Compliant | Est. 1989 | Nagpur, Maharashtra
-            </span>
-            <span className="flex items-center gap-1.5 text-teal-100">
-              <Globe className="h-3 w-3" /> D.L. No.: 20B/MH/NAG/169674 &amp; 21B/MH/NAG/169675
             </span>
           </div>
           <a href="tel:+919373196884" className="flex items-center gap-1.5 font-medium hover:text-teal-100 transition-colors">
@@ -76,21 +72,15 @@ export default function Navbar() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className="flex py-3 items-center justify-between gap-4">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="h-9 w-9 rounded-xl bg-teal-600 flex items-center justify-center shadow-sm group-hover:bg-teal-700 transition-colors">
-              <Pill className="h-5 w-5 text-white" />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="text-base font-800 font-extrabold tracking-tight text-slate-900 group-hover:text-teal-700 transition-colors">
-                Mandhana
-              </span>
-              <span className="text-[9px] font-semibold tracking-[0.2em] text-teal-600 uppercase">
-                Pharmaceuticals
-              </span>
-            </div>
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <img
+              src="/logo.jpg"
+              alt="Mandhana Pharmaceuticals"
+              className="h-16 w-auto group-hover:opacity-90 transition-opacity"
+            />
           </Link>
 
           {/* Desktop Search */}
@@ -120,18 +110,16 @@ export default function Navbar() {
           <nav className="hidden lg:flex items-center gap-1">
             <Link
               href="/"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                isActive('/') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${isActive('/') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
+                }`}
             >
               Home
             </Link>
 
             <Link
               href="/about"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                isActive('/about') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${isActive('/about') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
+                }`}
             >
               About
             </Link>
@@ -140,11 +128,10 @@ export default function Navbar() {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors focus:outline-none ${
-                  pathname.startsWith('/products') || pathname.startsWith('/category') || pathname.startsWith('/medicine')
-                    ? 'bg-teal-50 text-teal-700'
-                    : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
-                }`}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors focus:outline-none ${pathname.startsWith('/products') || pathname.startsWith('/category') || pathname.startsWith('/medicine')
+                  ? 'bg-teal-50 text-teal-700'
+                  : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
+                  }`}
               >
                 Products
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
@@ -182,32 +169,22 @@ export default function Navbar() {
 
             <Link
               href="/certifications"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                isActive('/certifications') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${isActive('/certifications') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
+                }`}
             >
               Certifications
             </Link>
 
             <Link
               href="/contact"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
-                isActive('/contact') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${isActive('/contact') ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:text-teal-700 hover:bg-slate-50'
+                }`}
             >
               Contact
             </Link>
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden lg:block shrink-0">
-            <Link
-              href="/contact?inquiry=general"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm shadow-teal-600/20 hover:shadow-md hover:shadow-teal-600/25 active:scale-95 transition-all"
-            >
-              Get Quote
-            </Link>
-          </div>
+
 
           {/* Mobile hamburger */}
           <button
@@ -265,14 +242,7 @@ export default function Navbar() {
               <Mail className="h-4 w-4 text-slate-400" /> Contact
             </Link>
 
-            <div className="pt-3 pb-1">
-              <Link
-                href="/contact?inquiry=general"
-                className="flex items-center justify-center gap-2 w-full py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl"
-              >
-                Get a Price Quote
-              </Link>
-            </div>
+
           </nav>
         </div>
       )}

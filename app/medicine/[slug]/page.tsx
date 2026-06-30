@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import dbConnect from '@/lib/db';
-import { Product, ProductStatus } from '@/lib/models';
+import { fetchAPI } from '@/lib/api';
 import {
   Shield, FileText, ChevronRight, MessageSquare,
   Layers, FileSignature, HeartPulse, Activity, Package,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import ImageCarousel from './ImageCarousel';
+import { cache } from 'react';
 
 export const revalidate = 600;
 
@@ -17,10 +17,18 @@ interface MedicinePageProps {
   params: Promise<{ slug: string }>;
 }
 
+const getProductData = cache(async (slug: string) => {
+  try {
+    return await fetchAPI<any>(`/products/${slug}`);
+  } catch (error) {
+    console.error('Error fetching product data:', error);
+    return null;
+  }
+});
+
 export async function generateMetadata({ params }: MedicinePageProps): Promise<Metadata> {
   const { slug } = await params;
-  await dbConnect();
-  const product = await Product.findOne({ slug, status: ProductStatus.PUBLISHED }).lean() as any;
+  const product = await getProductData(slug);
   if (!product) return { title: 'Medicine Not Found' };
 
   const title = `${product.name}${product.composition ? ` (${product.composition})` : ''} – Wholesale Supplier`;
@@ -46,12 +54,7 @@ export async function generateMetadata({ params }: MedicinePageProps): Promise<M
 
 export default async function MedicinePage({ params }: MedicinePageProps) {
   const { slug } = await params;
-  await dbConnect();
-
-  const product = await Product.findOne({ slug, status: ProductStatus.PUBLISHED })
-    .populate('categories', 'name slug')
-    .populate('tags', 'name slug')
-    .lean() as any;
+  const product = await getProductData(slug);
 
   if (!product) notFound();
 

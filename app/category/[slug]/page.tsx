@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import dbConnect from '@/lib/db';
-import { Product, Category, ProductStatus } from '@/lib/models';
+import { fetchAPI } from '@/lib/api';
 import { ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
+import { cache } from 'react';
 
 export const revalidate = 3600;
 
@@ -12,11 +12,28 @@ interface CategoryPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const getCategoryData = cache(async (slug: string) => {
+  try {
+    const categoriesList = await fetchAPI<any[]>('/categories') || [];
+    const category = categoriesList.find((c: any) => c.slug === slug);
+    if (!category) return null;
+
+    const { products = [] } = await fetchAPI<{ products: any[] }>(
+      `/products?category=${category._id}&limit=1000`
+    ) || {};
+
+    return { category, products };
+  } catch (error) {
+    console.error('Error fetching category page data:', error);
+    return null;
+  }
+});
+
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  await dbConnect();
-  const category = await Category.findOne({ slug, isActive: true }).lean() as any;
-  if (!category) return { title: 'Category Not Found' };
+  const data = await getCategoryData(slug);
+  if (!data) return { title: 'Category Not Found' };
+  const { category } = data;
 
   return {
     title: `${category.name} – Medicines Wholesale Supplier`,
@@ -27,15 +44,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
-  await dbConnect();
-
-  const category = await Category.findOne({ slug, isActive: true }).lean() as any;
-  if (!category) notFound();
-
-  const products = await Product.find({
-    status: ProductStatus.PUBLISHED,
-    categories: category._id,
-  }).sort({ name: 1 }).lean() as any[];
+  const data = await getCategoryData(slug);
+  if (!data) notFound();
+  const { category, products } = data;
 
   return (
     <div className="min-h-screen bg-slate-50">

@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import dbConnect from '@/lib/db';
-import { Product, ProductStatus } from '@/lib/models';
+import { fetchAPI } from '@/lib/api';
 import { Award } from 'lucide-react';
 import type { Metadata } from 'next';
 
@@ -42,16 +41,9 @@ export default async function ManufacturerPage({ params }: ManufacturerPageProps
   const { slug } = await params;
   const manufacturerName = parseManufacturerName(slug);
   
-  await dbConnect();
-
-  // Create a regex to match manufacturer name flexibly (e.g. 'Sun Pharma' or 'sun-pharma')
-  const manufacturerRegex = new RegExp(`^${manufacturerName.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&')}$`, 'i');
-
-  // Query products matching this manufacturer
-  const products = await Product.find({
-    status: ProductStatus.PUBLISHED,
-    manufacturer: { $regex: manufacturerRegex },
-  }).sort({ name: 1 });
+  const { products = [] } = await fetchAPI<{ products: any[] }>(
+    `/products?manufacturer=${encodeURIComponent(manufacturerName)}&limit=1000&sort=name:asc`
+  ) || {};
 
   // If no products match, we return notFound to prevent infinite empty manufacturer pages from being crawled
   if (products.length === 0) {
@@ -88,8 +80,8 @@ export default async function ManufacturerPage({ params }: ManufacturerPageProps
       {/* Grid */}
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.map((product) => {
-            const primaryImage = product.images.find(img => img.isPrimary)?.url || product.images[0]?.url || '/placeholder-medicine.png';
+          {products.map((product: any) => {
+            const primaryImage = (product.images || []).find((img: any) => img.isPrimary)?.url || product.images?.[0]?.url || '/placeholder-medicine.png';
             const composition = product.composition || 'Generic Formulation';
 
             return (

@@ -1,8 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
-import dbConnect from '@/lib/db';
-import { Product, Category, ProductStatus, ProductScope } from '@/lib/models';
-import { Search, Filter, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
+import { fetchAPI } from '@/lib/api';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Pharmaceutical Products Catalog | Mandhana Pharmaceuticals Nagpur',
+  description: 'Browse our complete catalog of pharmaceutical formulations. We distribute WHO-GMP compliant tablets, capsules, injections, syrups, ointments, and drops globally.',
+  alternates: { canonical: '/products' },
+};
+
+import { X } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 
 export const revalidate = 60;
@@ -28,6 +35,8 @@ const PRODUCT_TYPES = [
   { value: 'sachet', label: 'Sachets' },
 ];
 
+import ProductFilters from './ProductFilters';
+
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
   const search = params.search || '';
@@ -37,38 +46,54 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const page = parseInt(params.page || '1', 10);
   const limit = 24;
 
-  await dbConnect();
+  const categoriesList = await fetchAPI<any[]>('/categories') || [];
 
-  const categoriesList = await Category.find({ isActive: true }).sort({ name: 1 }).lean();
-
-  const filter: any = { status: ProductStatus.PUBLISHED };
-
-  if (scope === 'domestic') filter.scope = { $in: [ProductScope.DOMESTIC, ProductScope.BOTH] };
-  else if (scope === 'international') filter.scope = { $in: [ProductScope.INTERNATIONAL, ProductScope.BOTH] };
-  if (productType) filter.productType = productType;
-
+  let categoryId = '';
   if (categorySlug) {
-    const cat = await Category.findOne({ slug: categorySlug, isActive: true });
-    if (cat) filter.categories = cat._id;
+    const cat = categoriesList.find((c: any) => c.slug === categorySlug);
+    if (cat) categoryId = cat._id;
   }
 
-  if (search) {
-    const r = new RegExp(search.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&'), 'i');
-    filter.$or = [
-      { name: r }, { genericName: r }, { brandName: r },
-      { composition: r }, { manufacturer: r }, { treatment: r },
-    ];
-  }
+  const queryParams = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+    sort: 'name:asc',
+  });
+  if (search) queryParams.set('search', search);
+  if (scope) queryParams.set('scope', scope);
+  if (productType) queryParams.set('productType', productType);
+  if (categoryId) queryParams.set('category', categoryId);
 
   const skip = (page - 1) * limit;
-  const products = await Product.find(filter)
-    .populate('categories', 'name slug')
-    .sort({ name: 1 })
-    .skip(skip)
-    .limit(limit)
-    .lean();
+  let products = [];
+  let totalProducts = 0;
 
-  const totalProducts = await Product.countDocuments(filter);
+  try {
+    const res = await fetchAPI<{ products: any[]; total: number }>(
+      `/products?${queryParams.toString()}`
+    ) || {};
+    const allProducts = res.products || [];
+    
+    if (scope) {
+      const targetScope = scope.toLowerCase();
+      products = allProducts.filter((product: any) => {
+        const prodScope = (product.scope || '').toLowerCase();
+        if (targetScope === 'domestic') {
+          return prodScope === 'domestic' || prodScope === 'both';
+        } else if (targetScope === 'international') {
+          return prodScope === 'international' || prodScope === 'both';
+        }
+        return prodScope === targetScope;
+      });
+      totalProducts = products.length;
+    } else {
+      products = allProducts;
+      totalProducts = res.total || 0;
+    }
+  } catch (error) {
+    console.error('Error fetching products from API filter:', error);
+  }
+
   const totalPages = Math.ceil(totalProducts / limit);
 
   const createLink = (overrides: Record<string, string>) => {
@@ -117,203 +142,94 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        {/* Interactive Filters Bar */}
+        <ProductFilters
+          categories={categoriesList}
+          productTypes={PRODUCT_TYPES}
+          currentCategory={categorySlug}
+          currentType={productType}
+          currentScope={scope}
+          currentSearch={search}
+        />
 
-          {/* Sidebar */}
-          <aside className="hidden lg:block w-64 shrink-0 space-y-6">
+        {/* Results info bar */}
+        <div className="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex justify-between items-center">
+          <p className="text-sm text-slate-500">
+            Showing <strong className="text-slate-900">{Math.min(skip + 1, totalProducts)}</strong>–<strong className="text-slate-900">{Math.min(skip + products.length, totalProducts)}</strong> of{' '}
+            <strong className="text-slate-900">{totalProducts.toLocaleString()}</strong> results
+          </p>
+        </div>
 
-            {/* Search */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Search className="h-3.5 w-3.5" /> Search
-              </h3>
-              <form action="/products" method="GET">
-                {scope && <input type="hidden" name="scope" value={scope} />}
-                {categorySlug && <input type="hidden" name="category" value={categorySlug} />}
-                {productType && <input type="hidden" name="type" value={productType} />}
-                <div className="relative">
-                  <input
-                    type="text"
-                    name="search"
-                    defaultValue={search}
-                    placeholder="Medicine, composition..."
-                    className="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 py-2.5 px-3 pr-8 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 transition-all"
-                  />
-                  <button type="submit" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-600">
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </form>
-            </div>
+        {/* Products Grid */}
+        {products.length === 0 ? (
+          <div className="bg-white rounded-3xl border border-slate-200 p-16 text-center shadow-sm">
+            <div className="text-5xl mb-4">🔍</div>
+            <h3 className="text-lg font-bold text-slate-900 mb-2">No Products Found</h3>
+            <p className="text-sm text-slate-500 max-w-sm mx-auto mb-6">
+              No medicines match your current filters. Try clearing filters or using different search terms.
+            </p>
+            <Link href="/products" className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl transition-colors">
+              View All Products
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {(products as any[]).map((product) => (
+              <ProductCard
+                key={product.slug}
+                slug={product.slug}
+                name={product.name}
+                manufacturer={product.manufacturer}
+                productType={product.productType}
+                composition={product.composition}
+                categories={(product.categories as any[]).map((c: any) => ({ slug: c.slug, name: c.name }))}
+                images={(product.images || []).map((img: any) => ({
+                  url: img.url,
+                  alt: img.alt || '',
+                  isPrimary: img.isPrimary || false,
+                }))}
+              />
+            ))}
+          </div>
+        )}
 
-            {/* Market Scope */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Filter className="h-3.5 w-3.5" /> Market Scope
-              </h3>
-              <div className="space-y-1">
-                {[
-                  { value: '', label: 'All Products', emoji: '💊' },
-                  { value: 'domestic', label: 'Domestic', emoji: '🇮🇳' },
-                  { value: 'international', label: 'International', emoji: '🌐' },
-                ].map(({ value, label, emoji }) => (
-                  <Link
-                    key={value}
-                    href={createLink({ scope: value, page: '1' })}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
-                      scope === value
-                        ? 'bg-teal-50 text-teal-800 border border-teal-100'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    <span className="text-base">{emoji}</span> {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Dosage Form */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <SlidersHorizontal className="h-3.5 w-3.5" /> Dosage Form
-              </h3>
-              <div className="space-y-1">
-                {PRODUCT_TYPES.map(({ value, label }) => (
-                  <Link
-                    key={value}
-                    href={createLink({ type: value, page: '1' })}
-                    className={`block px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
-                      productType === value
-                        ? 'bg-teal-50 text-teal-800 border border-teal-100'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Categories */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Categories</h3>
-              <div className="space-y-0.5 max-h-80 overflow-y-auto pr-1">
-                {(categoriesList as any[]).map((cat) => (
-                  <Link
-                    key={cat.slug}
-                    href={createLink({ category: cat.slug, page: '1' })}
-                    className={`flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-                      categorySlug === cat.slug
-                        ? 'bg-teal-50 text-teal-800 font-semibold border border-teal-100'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    <span className="capitalize truncate">{cat.name}</span>
-                    <ChevronRight className="h-3 w-3 opacity-30 shrink-0" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </aside>
-
-          {/* Main Content */}
-          <div className="flex-1 min-w-0 space-y-6">
-
-            {/* Results info bar */}
-            <div className="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-              <p className="text-sm text-slate-500">
-                Showing <strong className="text-slate-900">{Math.min(skip + 1, totalProducts)}</strong>–<strong className="text-slate-900">{Math.min(skip + products.length, totalProducts)}</strong> of{' '}
-                <strong className="text-slate-900">{totalProducts.toLocaleString()}</strong> results
-              </p>
-
-              {/* Mobile search */}
-              <form action="/products" method="GET" className="relative sm:w-64 w-full lg:hidden">
-                {scope && <input type="hidden" name="scope" value={scope} />}
-                <input
-                  type="text"
-                  name="search"
-                  defaultValue={search}
-                  placeholder="Quick search..."
-                  className="w-full text-sm rounded-xl border border-slate-200 bg-slate-50 py-2 px-3 pr-8 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500"
-                />
-                <button type="submit" className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400">
-                  <Search className="h-3.5 w-3.5" />
-                </button>
-              </form>
-            </div>
-
-            {/* Products Grid */}
-            {products.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200 p-16 text-center shadow-sm">
-                <div className="text-5xl mb-4">🔍</div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">No Products Found</h3>
-                <p className="text-sm text-slate-500 max-w-sm mx-auto mb-6">
-                  No medicines match your current filters. Try clearing filters or using different search terms.
-                </p>
-                <Link href="/products" className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-xl transition-colors">
-                  View All Products
-                </Link>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {(products as any[]).map((product) => (
-                  <ProductCard
-                    key={product.slug}
-                    slug={product.slug}
-                    name={product.name}
-                    manufacturer={product.manufacturer}
-                    productType={product.productType}
-                    composition={product.composition}
-                    categories={(product.categories as any[]).map((c: any) => ({ slug: c.slug, name: c.name }))}
-                    images={(product.images || []).map((img: any) => ({
-                      url: img.url,
-                      alt: img.alt || '',
-                      isPrimary: img.isPrimary || false,
-                    }))}
-                  />
-                ))}
-              </div>
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex justify-center gap-2 pt-4">
+            {page > 1 && (
+              <Link href={createLink({ page: String(page - 1) })} className="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                ← Prev
+              </Link>
             )}
-
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex justify-center gap-2 pt-4">
-                {page > 1 && (
-                  <Link href={createLink({ page: String(page - 1) })} className="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
-                    ← Prev
-                  </Link>
-                )}
-                {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-                  let pageNum = i + 1;
-                  if (totalPages > 7) {
-                    if (page <= 4) pageNum = i + 1;
-                    else if (page >= totalPages - 3) pageNum = totalPages - 6 + i;
-                    else pageNum = page - 3 + i;
-                  }
-                  return (
-                    <Link
-                      key={pageNum}
-                      href={createLink({ page: String(pageNum) })}
-                      className={`px-4 py-2 text-sm font-semibold rounded-xl transition-colors ${
-                        pageNum === page
-                          ? 'bg-teal-600 text-white shadow-sm'
-                          : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
-                      }`}
-                    >
-                      {pageNum}
-                    </Link>
-                  );
-                })}
-                {page < totalPages && (
-                  <Link href={createLink({ page: String(page + 1) })} className="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
-                    Next →
-                  </Link>
-                )}
-              </div>
+            {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+              let pageNum = i + 1;
+              if (totalPages > 7) {
+                if (page <= 4) pageNum = i + 1;
+                else if (page >= totalPages - 3) pageNum = totalPages - 6 + i;
+                else pageNum = page - 3 + i;
+              }
+              return (
+                <Link
+                  key={pageNum}
+                  href={createLink({ page: String(pageNum) })}
+                  className={`px-4 py-2 text-sm font-semibold rounded-xl transition-colors ${
+                    pageNum === page
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                  }`}
+                >
+                  {pageNum}
+                </Link>
+              );
+            })}
+            {page < totalPages && (
+              <Link href={createLink({ page: String(page + 1) })} className="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                Next →
+              </Link>
             )}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

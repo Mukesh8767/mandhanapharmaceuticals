@@ -14,13 +14,11 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1 space-y-5">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="h-9 w-9 rounded-xl bg-teal-500 flex items-center justify-center">
-                <Pill className="h-5 w-5 text-white" />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-base font-extrabold tracking-tight text-white">Mandhana</span>
-                <span className="text-[9px] font-semibold tracking-[0.2em] text-teal-400 uppercase">Pharmaceuticals</span>
-              </div>
+              <img
+                src="/logo.jpg"
+                alt="Mandhana Pharmaceuticals"
+                className="h-18 w-auto group-hover:opacity-90 transition-opacity"
+              />
             </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed">

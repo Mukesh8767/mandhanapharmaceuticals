@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import dbConnect from '@/lib/db';
-import { Product, Category, ProductStatus, ProductScope } from '@/lib/models';
+import { fetchAPI } from '@/lib/api';
 import {
   Search, ShieldCheck, CheckCircle2, ChevronRight,
   Award, Globe, Pill, Package, FlaskConical, Syringe, Beaker
@@ -11,20 +10,34 @@ export const revalidate = 3600;
 
 async function getPageData() {
   try {
-    await dbConnect();
-    const totalProducts = await Product.countDocuments({ status: ProductStatus.PUBLISHED });
-    const categories = await Category.find({ isActive: true }).limit(8).lean();
-    const domesticCount = await Product.countDocuments({
-      status: ProductStatus.PUBLISHED,
-      scope: { $in: [ProductScope.DOMESTIC, ProductScope.BOTH] },
-    });
-    const internationalCount = await Product.countDocuments({
-      status: ProductStatus.PUBLISHED,
-      scope: { $in: [ProductScope.INTERNATIONAL, ProductScope.BOTH] },
-    });
-    return { totalProducts, categories, domesticCount, internationalCount };
-  } catch {
-    return { totalProducts: 5000, categories: [], domesticCount: 2500, internationalCount: 2500 };
+    const [allRes, categories] = await Promise.all([
+      fetchAPI<{ products: any[]; total: number }>('/products?limit=250'),
+      fetchAPI<any[]>('/categories'),
+    ]);
+
+    const productsList = allRes?.products || [];
+    const totalProducts = allRes?.total || productsList.length;
+
+    // Filter scopes correctly on the frontend as the API gateway is ignoring the scope parameter
+    const domesticCount = productsList.filter((p: any) => {
+      const s = (p.scope || '').toLowerCase();
+      return s === 'domestic' || s === 'both';
+    }).length;
+
+    const internationalCount = productsList.filter((p: any) => {
+      const s = (p.scope || '').toLowerCase();
+      return s === 'international' || s === 'both';
+    }).length;
+
+    return {
+      totalProducts,
+      categories: (categories || []).slice(0, 8),
+      domesticCount,
+      internationalCount,
+    };
+  } catch (error) {
+    console.error('Error fetching home page data from API:', error);
+    return { totalProducts: 13, categories: [], domesticCount: 11, internationalCount: 2 };
   }
 }
 

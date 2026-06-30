@@ -14,24 +14,35 @@ const credentials = [
     desc: 'All formulations sourced exclusively from manufacturers holding valid World Health Organization Good Manufacturing Practices (WHO-GMP) certification. Our Total Quality Management system strictly adheres to WHO-GMP regulations.',
     status: 'Verified',
     color: 'teal',
+    file: null,
   },
   {
     title: 'Drug Distribution License – 20B/MH/NAG/169674',
-    desc: 'Issued by the Drug Control Authority, Maharashtra. License No. 20B/MH/NAG/169674 authorizes retail sale of drugs as per Schedule C & C1 and Schedule H.',
+    desc: 'Issued by the Drug Control Authority, Food & Drugs Administration (FDA), Maharashtra. License No. 20B/MH/NAG/169674 authorizes retail/wholesale supply of drugs as per Schedule C & C1.',
     status: 'Licensed',
     color: 'blue',
+    file: '/FDA LICENCE renewal .pdf',
   },
   {
     title: 'Drug Distribution License – 21B/MH/NAG/169675',
-    desc: 'Issued by the Drug Control Authority, Maharashtra. License No. 21B/MH/NAG/169675 authorizes wholesale distribution of scheduled pharmaceutical formulations.',
+    desc: 'Issued by the Drug Control Authority, Food & Drugs Administration (FDA), Maharashtra. License No. 21B/MH/NAG/169675 authorizes wholesale distribution of scheduled pharmaceutical formulations.',
     status: 'Licensed',
     color: 'blue',
+    file: '/FDA LICENCE renewal .pdf',
   },
   {
     title: 'GST Registration – 27ABFPM0767A1ZU',
     desc: 'Registered under the Goods & Services Tax Act. GSTIN: 27ABFPM0767A1ZU. State code 27 (Maharashtra). All invoices issued with valid GST compliance.',
     status: 'Active',
     color: 'teal',
+    file: '/GST CERTIFICET MANDHANA.pdf',
+  },
+  {
+    title: 'Import Export Code (IEC) – DGFT',
+    desc: 'Registered with the Directorate General of Foreign Trade (DGFT), Ministry of Commerce & Industry, Government of India. Authorizes global shipping and exports.',
+    status: 'Active',
+    color: 'blue',
+    file: '/IEC RENEWAL.pdf',
   },
 ];
 
@@ -92,7 +103,7 @@ export default function Certifications() {
           </h2>
           <div className="bg-slate-50 rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="divide-y divide-slate-200">
-              {credentials.map(({ title, desc, status }) => (
+              {credentials.map(({ title, desc, status, file }) => (
                 <div key={title} className="p-6 sm:flex justify-between items-start gap-6 hover:bg-white transition-colors">
                   <div className="flex-1 space-y-1.5">
                     <div className="flex items-center gap-2">
@@ -100,6 +111,18 @@ export default function Certifications() {
                       <h4 className="font-bold text-slate-900 text-sm">{title}</h4>
                     </div>
                     <p className="text-xs text-slate-500 leading-relaxed ml-4">{desc}</p>
+                    {file && (
+                      <div className="ml-4 pt-1">
+                        <a
+                          href={file}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-600 hover:text-teal-700 hover:underline transition-all"
+                        >
+                          <FileText className="h-3.5 w-3.5" /> View Certificate (PDF)
+                        </a>
+                      </div>
+                    )}
                   </div>
                   <div className="mt-3 sm:mt-0 shrink-0">
                     <span className="inline-flex items-center gap-1.5 badge-teal">
@@ -109,6 +132,66 @@ export default function Certifications() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Official Documents Downloads */}
+      <section className="bg-slate-100/50 border-b border-slate-200 py-16 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-extrabold text-slate-900 text-center mb-2">
+            Regulatory & Verification Downloads
+          </h2>
+          <p className="text-sm text-slate-500 text-center mb-10 max-w-lg mx-auto">
+            Directly access, view, or download copies of our official licenses and registrations below.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: 'FDA Drug Licenses',
+                subtitle: 'Form 20B & 21B Renewal',
+                path: '/FDA LICENCE renewal .pdf',
+                size: '225 KB',
+              },
+              {
+                name: 'GST Certificate',
+                subtitle: 'Tax Registration Certificate',
+                path: '/GST CERTIFICET MANDHANA.pdf',
+                size: '76 KB',
+              },
+              {
+                name: 'IEC Export Code',
+                subtitle: 'Import Export Code Renewal',
+                path: '/IEC RENEWAL.pdf',
+                size: '63 KB',
+              },
+            ].map((doc) => (
+              <div key={doc.name} className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
+                <div>
+                  <div className="h-10 w-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-all">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-bold text-slate-900 text-sm">{doc.name}</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">{doc.subtitle}</p>
+                  <div className="mt-3 flex items-center gap-2 text-[10px] font-semibold text-slate-500 bg-slate-50 py-1 px-2.5 rounded-lg w-fit">
+                    <span>PDF Document</span>
+                    <span className="h-1 w-1 rounded-full bg-slate-300" />
+                    <span>{doc.size}</span>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <a
+                    href={doc.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 bg-slate-900 hover:bg-teal-700 text-white font-bold text-xs rounded-xl transition-all shadow-sm active:scale-95"
+                  >
+                    View PDF Document
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
