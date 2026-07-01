@@ -20,7 +20,11 @@ export const metadata: Metadata = {
   },
   description:
     "Mandhana Pharmaceuticals, Nagpur – established 1989. WHO-GMP compliant distributor & contract manufacturer of tablets, capsules, ointments, eye/ear drops. Antibiotics, Antifungals, NSAIDs, Cardiovascular & more.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL && !process.env.NEXT_PUBLIC_BASE_URL.includes("localhost")
+      ? process.env.NEXT_PUBLIC_BASE_URL
+      : "https://www.mandhanapharma.in"
+  ),
   alternates: { canonical: "/" },
   keywords: [
     "Mandhana Pharmaceuticals Nagpur",

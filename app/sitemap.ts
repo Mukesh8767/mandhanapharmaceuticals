@@ -4,7 +4,10 @@ import { fetchAPI } from '@/lib/api';
 export const revalidate = 86400; // Revalidate sitemap at most once per day (86400 seconds)
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://mandhanapharma.in';
+  let baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.mandhanapharma.in';
+  if (baseUrl.includes('localhost')) {
+    baseUrl = 'https://www.mandhanapharma.in';
+  }
 
   // 1. Static Pages
   const staticPaths = [
