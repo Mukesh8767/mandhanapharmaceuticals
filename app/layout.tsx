@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     "antibiotics antifungals NSAIDs supplier",
     "tablets capsules ointments manufacturer",
   ],
+  verification: {
+    google: "google48567361785e98f7",
+  },
 };
 
 export default function RootLayout({
