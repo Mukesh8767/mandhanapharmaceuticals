@@ -15,14 +15,24 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Mandhana Pharmaceuticals | Nagpur | Pharma Distributor Since 1989",
-    template: "%s | Mandhana Pharmaceuticals",
+    default: "Mandhana Pharma | Nagpur | Pharma Distributor Since 1989",
+    template: "%s | Mandhana Pharma",
   },
   description:
     "Mandhana Pharmaceuticals, Nagpur – established 1989. WHO-GMP compliant distributor & contract manufacturer of tablets, capsules, ointments, eye/ear drops. Antibiotics, Antifungals, NSAIDs, Cardiovascular & more.",
   metadataBase: new URL("https://www.mandhanapharma.in"),
   alternates: { canonical: "/" },
+  applicationName: "Mandhana Pharma",
+  openGraph: {
+    siteName: "Mandhana Pharma",
+    type: "website",
+    locale: "en_US",
+    url: "https://www.mandhanapharma.in",
+    title: "Mandhana Pharma | Nagpur | Pharma Distributor Since 1989",
+    description: "Mandhana Pharmaceuticals, Nagpur – established 1989. WHO-GMP compliant distributor & contract manufacturer.",
+  },
   keywords: [
+    "Mandhana Pharma",
     "Mandhana Pharmaceuticals Nagpur",
     "pharmaceutical distributor Nagpur",
     "contract manufacturing pharma",
@@ -38,8 +48,22 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Mandhana Pharma",
+    "alternateName": ["Mandhana Pharmaceuticals", "Mandhana Pharma Nagpur"],
+    "url": "https://www.mandhanapharma.in"
+  };
+
   return (
     <html lang="en" className={`${inter.variable} h-full scroll-smooth`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${inter.className} min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased`}
       >
