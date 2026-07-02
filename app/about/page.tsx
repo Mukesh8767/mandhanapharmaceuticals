@@ -116,6 +116,71 @@ export default function About() {
         </div>
       </section>
 
+      {/* ── LEADERSHIP SECTION ── */}
+      <section className="bg-slate-100 border-t border-b border-slate-200/60 py-20 px-4">
+        <div className="max-w-5xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto">
+            <p className="badge-teal mb-3">Our Leadership</p>
+            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">The Visionaries Behind Our Legacy</h2>
+            <p className="text-slate-500 text-sm mt-2">
+              For over 35 years, our leadership has guided Mandhana Pharmaceuticals with a shared commitment to healthcare quality, customer trust, and corporate integrity.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            {/* Founder Card */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col group">
+              <div className="relative overflow-hidden bg-slate-100 h-96">
+                <img
+                  src="/Founder.png"
+                  alt="Jagdishprasad Shriniwas Mandhana - Founder & Chairman"
+                  className="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-60" />
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900">Jagdishprasad S. Mandhana</h3>
+                      <p className="text-teal-600 text-xs font-semibold uppercase tracking-wider mt-0.5">Founder &amp; Chairman</p>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Founded the organization in 1989 with a vision to deliver premium and affordable healthcare formulations to those in need. His philosophy of absolute transparency, business ethics, and commitment to client service remains the guiding light of Mandhana Pharmaceuticals.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* CEO Card */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col group border-teal-500/20 ring-1 ring-teal-500/5">
+              <div className="relative overflow-hidden bg-slate-100 h-96">
+                <img
+                  src="/Managing firectr and ceo.png"
+                  alt="Sunil Jagdishprasad Mandhana - Managing Director & CEO"
+                  className="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-60" />
+              </div>
+              <div className="p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900">Sunil J. Mandhana</h3>
+                      <p className="text-teal-600 text-xs font-semibold uppercase tracking-wider mt-0.5">Managing Director &amp; CEO</p>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Spearheads the strategic roadmap, quality control processes, and global expansion. Under his stewardship, the firm built state-of-the-art sourcing networks conforming to WHO-GMP standards and expanded into dedicated domestic and international distribution divisions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Therapeutic Categories */}
       <section className="bg-white border-t border-slate-100 py-16 px-4">
         <div className="max-w-5xl mx-auto">

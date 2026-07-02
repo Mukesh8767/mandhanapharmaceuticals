@@ -230,6 +230,65 @@ export default async function Home() {
         </section>
       )}
 
+      {/* ── CEO MESSAGE SECTION ── */}
+      <section className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white py-20 px-4 overflow-hidden relative">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(20,184,166,0.08),transparent_50%)]" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* CEO Image Card */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative group max-w-sm w-full">
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl blur-md opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                <div className="relative bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+                  <img
+                    src="/Managing firectr and ceo.png"
+                    alt="Sunil Jagdishprasad Mandhana - Managing Director & CEO"
+                    className="w-full h-[400px] object-cover object-top transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-6 pt-20">
+                    <h3 className="text-xl font-bold text-white tracking-tight">Sunil J. Mandhana</h3>
+                    <p className="text-teal-400 text-xs font-semibold uppercase tracking-wider mt-1">Managing Director &amp; CEO</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* CEO Message Content */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-semibold tracking-wide uppercase">
+                Leadership Message
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                Empowering Global Health Through Quality &amp; Trust
+              </h2>
+              <div className="relative">
+                {/* Large Quote Mark */}
+                <span className="absolute -top-6 -left-4 text-7xl text-teal-500/10 font-serif pointer-events-none select-none">“</span>
+                <p className="text-slate-300 text-base sm:text-lg leading-relaxed relative z-10 font-medium italic">
+                  Since our inception in 1989, Mandhana Pharmaceuticals has been committed to bridging the gap between high-quality healthcare and global accessibility. For over 35 years, we have worked tirelessly to supply WHO-GMP compliant, safe, and effective formulations across India and the globe.
+                </p>
+              </div>
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+                Under our guiding principle of <strong className="text-white">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong>, we continue to build lasting partnerships with healthcare providers, wholesalers, and manufacturers. Our focus remains on delivering excellence and bringing healing touchpoints to communities worldwide.
+              </p>
+              <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <p className="text-white font-bold text-base">Sunil Jagdishprasad Mandhana</p>
+                  <p className="text-slate-500 text-xs mt-0.5">Managing Director &amp; CEO, Mandhana Pharmaceuticals</p>
+                </div>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors group"
+                >
+                  Learn About Our Journey
+                  <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── TRUST SECTION ── */}
       <section className="bg-slate-50 py-20 px-4 border-t border-slate-100">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
