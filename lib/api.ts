@@ -6,7 +6,7 @@ export async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): 
     path = `/public${path}`;
   }
   const url = `${API_URL}${path}`;
-  
+
   const defaultOptions: RequestInit = {
     ...options,
     headers: {
@@ -21,7 +21,7 @@ export async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): 
   };
 
   const response = await fetch(url, defaultOptions);
-  
+
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.message || `Failed to fetch API from: ${url}`);
