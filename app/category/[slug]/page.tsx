@@ -5,6 +5,7 @@ import { fetchAPI } from '@/lib/api';
 import { ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { cache } from 'react';
+import ProductCard from '@/components/ProductCard';
 
 export const revalidate = 3600;
 
@@ -83,35 +84,21 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {products.map((product) => (
-              <div
+              <ProductCard
                 key={product.slug}
-                className="bg-white rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md transition-all flex flex-col overflow-hidden group"
-              >
-                <div className="p-5 flex-1 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md uppercase tracking-wide truncate max-w-[140px]">
-                      {product.manufacturer || 'Mandhana Pharma'}
-                    </span>
-                    <span className="text-[10px] font-semibold text-slate-400 uppercase bg-slate-50 border border-slate-100 px-2 py-0.5 rounded-md tracking-wide capitalize shrink-0">
-                      {product.productType}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-slate-900 text-sm leading-snug group-hover:text-teal-700 transition-colors line-clamp-2">
-                    <Link href={`/medicine/${product.slug}`}>{product.name}</Link>
-                  </h3>
-                  {product.composition && (
-                    <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">{product.composition}</p>
-                  )}
-                </div>
-                <div className="px-5 pb-4 flex gap-2">
-                  <Link href={`/medicine/${product.slug}`} className="flex-1 text-center py-2 text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors">
-                    Details
-                  </Link>
-                  <Link href={`/contact?inquiry=${product.slug}`} className="flex-1 text-center py-2 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl transition-colors">
-                    Get Quote
-                  </Link>
-                </div>
-              </div>
+                slug={product.slug}
+                name={product.name}
+                manufacturer={product.manufacturer}
+                productType={product.productType}
+                composition={product.composition}
+                genericName={product.genericName}
+                categories={(product.categories || []).map((c: any) => ({ slug: c.slug, name: c.name }))}
+                images={(product.images || []).map((img: any) => ({
+                  url: img.url,
+                  alt: img.alt || '',
+                  isPrimary: img.isPrimary || false,
+                }))}
+              />
             ))}
           </div>
         )}

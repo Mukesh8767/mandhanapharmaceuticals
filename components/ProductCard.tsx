@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -20,8 +21,9 @@ interface ProductCardProps {
   manufacturer?: string;
   productType: string;
   composition?: string;
-  categories: Category[];
-  images: ProductImage[];
+  genericName?: string;
+  categories?: Category[];
+  images?: ProductImage[];
 }
 
 export default function ProductCard({
@@ -30,13 +32,21 @@ export default function ProductCard({
   manufacturer,
   productType,
   composition,
-  categories,
-  images,
+  genericName,
+  categories = [],
+  images = [],
 }: ProductCardProps) {
+  const [isExpanded, setIsExpanded] = React.useState(false);
   const primaryImage = images?.find((img) => img.isPrimary) || images?.[0];
+  const genericText = genericName || composition || '';
+  const isLong = genericText.length > 60;
 
   return (
-    <div className="relative bg-white rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-md hover:shadow-teal-500/8 transition-all flex flex-col overflow-hidden group">
+    <div className={`relative bg-white rounded-2xl border transition-all duration-300 flex flex-col overflow-hidden group ${
+      isExpanded
+        ? 'border-teal-500 shadow-xl shadow-teal-500/10 scale-[1.02] z-20'
+        : 'border-slate-200 hover:border-teal-400 hover:shadow-md hover:shadow-teal-500/8'
+    }`}>
       {/* Invisible stretched link for SEO crawler indexation and main click action */}
       <Link href={`/medicine/${slug}`} className="absolute inset-0 z-0">
         <span className="sr-only">View details of {name}</span>
@@ -72,13 +82,45 @@ export default function ProductCard({
         </div>
 
         {/* Name */}
-        <h3 className="font-bold text-slate-900 text-sm leading-snug group-hover:text-teal-700 transition-colors line-clamp-2">
+        <h3 className="font-extrabold text-slate-900 text-[15px] tracking-tight leading-snug group-hover:text-teal-700 transition-colors line-clamp-2">
           {name}
         </h3>
 
-        {/* Composition */}
-        {composition && (
-          <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">{composition}</p>
+        {/* Generic Name */}
+        {genericText && (
+          <p className="text-[12.5px] text-slate-600 font-medium italic leading-relaxed">
+            {isLong && !isExpanded ? (
+              <>
+                {genericText.slice(0, 55)}...{' '}
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setIsExpanded(true);
+                  }}
+                  className="relative z-20 pointer-events-auto text-[11px] font-extrabold text-teal-600 hover:text-teal-700 hover:underline cursor-pointer not-italic ml-1 inline-block"
+                >
+                  more
+                </button>
+              </>
+            ) : (
+              <>
+                {genericText}
+                {isLong && isExpanded && (
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setIsExpanded(false);
+                    }}
+                    className="relative z-20 pointer-events-auto text-[11px] font-extrabold text-teal-600 hover:text-teal-700 hover:underline cursor-pointer not-italic ml-1 inline-block"
+                  >
+                    less
+                  </button>
+                )}
+              </>
+            )}
+          </p>
         )}
 
         {/* Category chips */}

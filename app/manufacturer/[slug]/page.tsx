@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { fetchAPI } from '@/lib/api';
 import { Award } from 'lucide-react';
 import type { Metadata } from 'next';
+import ProductCard from '@/components/ProductCard';
 
 export const revalidate = 3600; // Cache pages for 1 hour
 
@@ -80,54 +81,23 @@ export default async function ManufacturerPage({ params }: ManufacturerPageProps
       {/* Grid */}
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.map((product: any) => {
-            const primaryImage = (product.images || []).find((img: any) => img.isPrimary)?.url || product.images?.[0]?.url || '/placeholder-medicine.png';
-            const composition = product.composition || 'Generic Formulation';
-
-            return (
-              <div
-                key={product.slug}
-                className="bg-white dark:bg-slate-950 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-teal-500/30 transition-all flex flex-col justify-between overflow-hidden group"
-              >
-                <div className="p-4 space-y-3.5">
-                  <div className="flex justify-between items-start gap-2">
-                    <span className="text-[9px] font-bold text-teal-850 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 px-2 py-0.5 rounded uppercase tracking-wide">
-                      {product.manufacturer}
-                    </span>
-                    <span className="text-[9px] font-semibold text-slate-400 uppercase tracking-wide">
-                      {product.productType}
-                    </span>
-                  </div>
-
-                  <h3 className="font-extrabold text-slate-950 dark:text-white text-base group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors line-clamp-1">
-                    <Link href={`/medicine/${product.slug}`}>
-                      {product.name}
-                    </Link>
-                  </h3>
-
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 font-medium">
-                    {composition}
-                  </p>
-                </div>
-
-                {/* View Details CTAs */}
-                <div className="p-4 bg-slate-50/50 dark:bg-slate-900/30 border-t border-slate-100 dark:border-slate-800/50 flex gap-2">
-                  <Link
-                    href={`/medicine/${product.slug}`}
-                    className="flex-1 text-center bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 active:scale-95 text-xs font-bold py-2 rounded-xl transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-900"
-                  >
-                    Details
-                  </Link>
-                  <Link
-                    href={`/contact?inquiry=${product.slug}`}
-                    className="flex-1 text-center bg-teal-800 text-white hover:bg-teal-700 active:scale-95 text-xs font-bold py-2 rounded-xl transition-all dark:bg-teal-600 dark:hover:bg-teal-500"
-                  >
-                    Inquire
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
+          {products.map((product: any) => (
+            <ProductCard
+              key={product.slug}
+              slug={product.slug}
+              name={product.name}
+              manufacturer={product.manufacturer}
+              productType={product.productType}
+              composition={product.composition}
+              genericName={product.genericName}
+              categories={(product.categories || []).map((c: any) => ({ slug: c.slug, name: c.name }))}
+              images={(product.images || []).map((img: any) => ({
+                url: img.url,
+                alt: img.alt || '',
+                isPrimary: img.isPrimary || false,
+              }))}
+            />
+          ))}
         </div>
       </section>
     </div>
