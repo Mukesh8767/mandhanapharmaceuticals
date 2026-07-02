@@ -32,7 +32,7 @@ export default function About() {
             A Trusted Name in Indian Pharma Since 1989
           </h2>
           <p className="text-slate-600 text-sm leading-relaxed">
-            Our brand Mandhana Pharmaceuticals was incepted in the year of 1989 and has grown from strength to strength, carving a niche for itself as one of the finest Indian Pharma firms in the trade.
+            Our brand, Mandhana Pharmaceuticals, was established in 1989 and has grown from strength to strength, carving a niche for itself as one of the finest Indian pharmaceutical companies in the industry.
           </p>
           <p className="text-slate-600 text-sm leading-relaxed">
             We dedicatedly stand by our brand fundamental of <strong className="text-slate-800">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong> — a philosophy that has helped us imbibing a sense of confidence and positive perception in the market and in the minds of our customers.
