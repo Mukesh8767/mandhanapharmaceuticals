@@ -11,11 +11,11 @@ export async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): 
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=59',
+      'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=59',
       ...options.headers,
     },
     next: {
-      revalidate: 3600,
+      revalidate: 60,
       ...options.next,
     }
   };
