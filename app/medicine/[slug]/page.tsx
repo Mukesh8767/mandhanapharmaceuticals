@@ -233,32 +233,14 @@ export default async function MedicinePage({ params }: MedicinePageProps) {
               )}
 
               {/* Pricing & Order Info Box */}
-              {product.pricing && (product.pricing.salePrice || product.pricing.mrp) ? (
+              {product.pricing && Number(product.pricing.mrp) > 0 ? (
                 <div className="mt-6 p-5 bg-teal-50/30 border border-teal-100/50 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Wholesale Price</span>
+                    <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">M.R.P.</span>
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      {product.pricing.salePrice ? (
-                        <>
-                          <span className="text-2xl font-black text-teal-600">
-                            {formatPrice(product.pricing.salePrice, product.pricing.currency)}
-                          </span>
-                          {product.pricing.mrp && product.pricing.mrp > product.pricing.salePrice && (
-                            <>
-                              <span className="text-sm font-bold text-slate-400 line-through">
-                                {formatPrice(product.pricing.mrp, product.pricing.currency)}
-                              </span>
-                              <span className="text-xs font-bold text-rose-500 bg-rose-50 px-2 py-0.5 rounded-lg border border-rose-100">
-                                {Math.round(((product.pricing.mrp - product.pricing.salePrice) / product.pricing.mrp) * 100)}% OFF
-                              </span>
-                            </>
-                          )}
-                        </>
-                      ) : (
-                        <span className="text-2xl font-black text-slate-900">
-                          {formatPrice(product.pricing.mrp, product.pricing.currency)}
-                        </span>
-                      )}
+                      <span className="text-2xl font-black text-slate-900">
+                        {formatPrice(product.pricing.mrp, product.pricing.currency)}
+                      </span>
                       {product.pricing.unitLabel && (
                         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide bg-slate-200/60 px-2.5 py-0.5 rounded-md">
                           {product.pricing.unitLabel}
@@ -270,7 +252,7 @@ export default async function MedicinePage({ params }: MedicinePageProps) {
               ) : (
                 <div className="mt-6 p-5 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between">
                   <div>
-                    <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Wholesale Price</span>
+                    <span className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">M.R.P.</span>
                     <span className="text-sm font-bold text-slate-500 italic">Price on request</span>
                   </div>
                   <Link
