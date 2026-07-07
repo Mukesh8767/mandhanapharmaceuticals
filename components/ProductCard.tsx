@@ -24,7 +24,18 @@ interface ProductCardProps {
   genericName?: string;
   categories?: Category[];
   images?: ProductImage[];
+  pricing?: {
+    currency?: string;
+    salePrice?: number;
+    mrp?: number;
+    unitLabel?: string;
+  };
 }
+
+const formatPrice = (amount: number, currency: string = 'INR') => {
+  const symbol = currency === 'INR' ? '₹' : (currency === 'USD' ? '$' : currency + ' ');
+  return `${symbol}${amount.toLocaleString('en-IN')}`;
+};
 
 export default function ProductCard({
   slug,
@@ -35,6 +46,7 @@ export default function ProductCard({
   genericName,
   categories = [],
   images = [],
+  pricing,
 }: ProductCardProps) {
   const [isExpanded, setIsExpanded] = React.useState(false);
   const primaryImage = images?.find((img) => img.isPrimary) || images?.[0];
@@ -121,6 +133,38 @@ export default function ProductCard({
               </>
             )}
           </p>
+        )}
+        {/* Pricing Section */}
+        {pricing && (Number(pricing.salePrice) > 0 || Number(pricing.mrp) > 0) ? (
+          <div className="space-y-0.5">
+            <div className="flex items-baseline gap-2">
+              {Number(pricing.salePrice) > 0 ? (
+                <>
+                  <span className="text-[14px] font-extrabold text-slate-900">
+                    {formatPrice(pricing.salePrice!, pricing.currency)}
+                  </span>
+                  {Number(pricing.mrp) > 0 && Number(pricing.mrp) > Number(pricing.salePrice) && (
+                    <span className="text-[12px] text-slate-400 line-through font-semibold">
+                      {formatPrice(pricing.mrp!, pricing.currency)}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="text-[14px] font-extrabold text-slate-900">
+                  {formatPrice(pricing.mrp!, pricing.currency)}
+                </span>
+              )}
+            </div>
+            {pricing.unitLabel && (
+              <span className="block text-[11px] text-slate-400 font-medium">
+                {pricing.unitLabel}
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="text-[12px] font-medium text-slate-400 italic">
+            Price on request
+          </div>
         )}
 
         {/* Category chips */}

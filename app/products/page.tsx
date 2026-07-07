@@ -184,6 +184,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 productType={product.productType}
                 composition={product.composition}
                 genericName={product.genericName}
+                pricing={product.pricing}
                 categories={(product.categories as any[]).map((c: any) => ({ slug: c.slug, name: c.name }))}
                 images={(product.images || []).map((img: any) => ({
                   url: img.url,

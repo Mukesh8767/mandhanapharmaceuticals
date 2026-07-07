@@ -45,6 +45,31 @@ export default function Footer() {
                 <span>GST: 27ABFPM0767A1ZU</span>
               </div>
             </div>
+
+            {/* IndiaMART Trust Seal */}
+            <a
+              href="/TrustSeal_certificate (5).pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-orange-900/40 bg-orange-950/20 hover:bg-orange-950/40 hover:border-orange-700/60 transition-all duration-300 w-fit"
+              title="View IndiaMART Trust Seal Certificate"
+            >
+              <div className="relative shrink-0">
+                <div className="h-9 w-9 rounded-full bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow shadow-orange-500/30">
+                  <span className="text-white font-extrabold text-[8px] text-center leading-tight">TRUST<br/>SEAL</span>
+                </div>
+                <div className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 bg-green-500 rounded-full flex items-center justify-center border border-slate-900">
+                  <svg className="h-2 w-2 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <p className="text-[10px] font-extrabold text-orange-400 uppercase tracking-wider leading-none">IndiaMART</p>
+                <p className="text-[9px] text-slate-500 font-medium mt-0.5">Verified Seller · Trust Seal</p>
+              </div>
+            </a>
+
           </div>
 
           {/* Quick Links */}

@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { fetchAPI } from '@/lib/api';
 import {
-  Search, ShieldCheck, CheckCircle2, ChevronRight,
-  Award, Globe, Pill, Package, FlaskConical, Syringe, Beaker
+  Search, CheckCircle2, ChevronRight,
+  Pill, Package, FlaskConical, Syringe, Beaker
 } from 'lucide-react';
 
 export const revalidate = 3600;
@@ -18,7 +18,6 @@ async function getPageData() {
     const productsList = allRes?.products || [];
     const totalProducts = allRes?.total || productsList.length;
 
-    // Filter scopes correctly on the frontend as the API gateway is ignoring the scope parameter
     const domesticCount = productsList.filter((p: any) => {
       const s = (p.scope || '').toLowerCase();
       return s === 'domestic' || s === 'both';
@@ -51,7 +50,6 @@ export default async function Home() {
 
       {/* ── HERO ── */}
       <section className="relative overflow-hidden py-24 md:py-32 text-white" style={{ backgroundImage: 'url(/heroimage1.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}>
-        {/* Clean dark overlay — no blur, no blobs */}
         <div className="pointer-events-none absolute inset-0" style={{ background: 'rgba(10, 25, 35, 0.62)' }} />
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
@@ -102,22 +100,56 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── STATS ── */}
+      {/* ── STATS + TRUST SEAL ── */}
       <section className="bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { label: 'Pharmaceutical Products', value: `${totalProducts.toLocaleString()}+`, icon: '💊' },
-              { label: 'Years in Business', value: '35+', icon: '🏆' },
-              { label: 'WHO-GMP Compliant', value: 'Since 1989', icon: '✅' },
-              { label: 'Support Availability', value: '6 Days/Wk', icon: '📞' },
-            ].map(({ label, value, icon }) => (
-              <div key={label} className="stat-box">
-                <div className="text-2xl mb-2">{icon}</div>
-                <div className="text-2xl md:text-3xl font-extrabold text-teal-700">{value}</div>
-                <div className="text-xs font-semibold text-slate-500 mt-1 uppercase tracking-wide">{label}</div>
+          <div className="flex flex-col lg:flex-row items-center gap-8">
+
+            {/* Stat boxes */}
+            <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 w-full">
+              {[
+                { label: 'Pharmaceutical Products', value: `${totalProducts.toLocaleString()}+`, icon: '💊' },
+                { label: 'Years in Business', value: '35+', icon: '🏆' },
+                { label: 'WHO-GMP Compliant', value: 'Since 1989', icon: '✅' },
+                { label: 'Support Availability', value: '6 Days/Wk', icon: '📞' },
+              ].map(({ label, value, icon }) => (
+                <div key={label} className="stat-box">
+                  <div className="text-2xl mb-2">{icon}</div>
+                  <div className="text-2xl md:text-3xl font-extrabold text-teal-700">{value}</div>
+                  <div className="text-xs font-semibold text-slate-500 mt-1 uppercase tracking-wide">{label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Divider */}
+            <div className="hidden lg:block h-20 w-px bg-slate-200 shrink-0" />
+
+            {/* IndiaMART Trust Seal */}
+            <a
+              href="/TrustSeal_certificate (5).pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex-shrink-0 flex flex-col items-center gap-2 px-6 py-4 rounded-2xl border border-orange-100 bg-gradient-to-b from-orange-50 to-white hover:border-orange-300 hover:shadow-md hover:shadow-orange-500/10 transition-all duration-300"
+              title="View IndiaMART Trust Seal Certificate"
+            >
+              <div className="relative">
+                <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-amber-400 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500" />
+                <div className="relative h-14 w-14 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                  <span className="text-white font-extrabold text-[10px] text-center leading-tight tracking-tight">TRUST<br/>SEAL</span>
+                </div>
+                {/* Verified check badge */}
+                <div className="absolute -bottom-1 -right-1 h-5 w-5 bg-green-500 rounded-full flex items-center justify-center border-2 border-white shadow">
+                  <svg className="h-2.5 w-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
               </div>
-            ))}
+              <div className="text-center">
+                <p className="text-[11px] font-extrabold text-orange-600 uppercase tracking-wider leading-tight">IndiaMART</p>
+                <p className="text-[10px] text-slate-500 font-semibold mt-0.5">Verified Seller</p>
+              </div>
+            </a>
+
           </div>
         </div>
       </section>
@@ -128,7 +160,7 @@ export default async function Home() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="badge-teal mb-3">Our Business Divisions</p>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Serving Domestic & Global Markets
+              Serving Domestic &amp; Global Markets
             </h2>
             <p className="mt-3 text-slate-500 text-sm leading-relaxed">
               Dedicated divisions for high-volume domestic supply chains across Maharashtra &amp; India, and international regulatory-compliant pharmaceutical distribution.
@@ -231,60 +263,72 @@ export default async function Home() {
       )}
 
       {/* ── CEO MESSAGE SECTION ── */}
-      <section className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white py-20 px-4 overflow-hidden relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(20,184,166,0.08),transparent_50%)]" />
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* CEO Image Card */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative group max-w-sm w-full">
-                <div className="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl blur-md opacity-30 group-hover:opacity-50 transition duration-1000"></div>
-                <div className="relative bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+      <section className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white py-12 px-4 overflow-hidden relative">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(20,184,166,0.07),transparent_60%)] pointer-events-none" />
+        <div className="max-w-5xl mx-auto relative z-10">
+
+          {/* Section label */}
+          <div className="flex justify-center mb-7">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-[10px] font-bold tracking-widest uppercase">
+              Leadership Message
+            </span>
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center md:items-stretch gap-8 md:gap-10">
+
+            {/* CEO Photo — compact */}
+            <div className="flex-shrink-0 flex flex-col items-center gap-3">
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-2xl blur opacity-20 group-hover:opacity-35 transition duration-700" />
+                <div className="relative w-36 h-44 md:w-44 md:h-56 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                   <img
                     src="/Managing firectr and ceo.png"
-                    alt="Sunil Jagdishprasad Mandhana - Managing Director & CEO"
-                    className="w-full h-[400px] object-cover object-top transition duration-500 group-hover:scale-105"
+                    alt="Sunil Jagdishprasad Mandhana – Managing Director & CEO"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-6 pt-20">
-                    <h3 className="text-xl font-bold text-white tracking-tight">Sunil J. Mandhana</h3>
-                    <p className="text-teal-400 text-xs font-semibold uppercase tracking-wider mt-1">Managing Director &amp; CEO</p>
-                  </div>
+                  {/* subtle gradient overlay at bottom */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent" />
                 </div>
+              </div>
+              <div className="text-center">
+                <p className="text-white font-bold text-sm leading-tight">Sunil J. Mandhana</p>
+                <p className="text-teal-400 text-[10px] font-semibold uppercase tracking-wider mt-0.5">MD &amp; CEO</p>
               </div>
             </div>
 
-            {/* CEO Message Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-semibold tracking-wide uppercase">
-                Leadership Message
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Empowering Global Health Through Quality &amp; Trust
-              </h2>
-              <div className="relative">
-                {/* Large Quote Mark */}
-                <span className="absolute -top-6 -left-4 text-7xl text-teal-500/10 font-serif pointer-events-none select-none">“</span>
-                <p className="text-slate-300 text-base sm:text-lg leading-relaxed relative z-10 font-medium italic">
-                  Since our inception in 1989, Mandhana Pharmaceuticals has been committed to bridging the gap between high-quality healthcare and global accessibility. For over 35 years, we have worked tirelessly to supply WHO-GMP compliant, safe, and effective formulations across India and the globe.
+            {/* Thin vertical rule */}
+            <div className="hidden md:block w-px self-stretch bg-gradient-to-b from-transparent via-slate-600/50 to-transparent" />
+
+            {/* Message content */}
+            <div className="flex-1 flex flex-col justify-center gap-5">
+              <div className="relative pl-5 border-l-[3px] border-teal-500">
+                <span className="absolute -top-4 -left-0.5 text-6xl text-teal-500/10 font-serif leading-none select-none">"</span>
+                <p className="text-slate-200 text-base sm:text-[17px] font-medium italic leading-relaxed">
+                  Since 1989, Mandhana Pharmaceuticals has been committed to bridging the gap between quality healthcare and global accessibility — supplying WHO-GMP compliant formulations across India and the globe.
                 </p>
               </div>
-              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-                Under our guiding principle of <strong className="text-white">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong>, we continue to build lasting partnerships with healthcare providers, wholesalers, and manufacturers. Our focus remains on delivering excellence and bringing healing touchpoints to communities worldwide.
+
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Under our guiding principle of{' '}
+                <strong className="text-white">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong>
+                , we build lasting partnerships with healthcare providers, wholesalers and manufacturers worldwide.
               </p>
-              <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800">
                 <div>
-                  <p className="text-white font-bold text-base">Sunil Jagdishprasad Mandhana</p>
-                  <p className="text-slate-500 text-xs mt-0.5">Managing Director &amp; CEO, Mandhana Pharmaceuticals</p>
+                  <p className="text-white font-bold text-sm">Sunil Jagdishprasad Mandhana</p>
+                  <p className="text-slate-500 text-[11px] mt-0.5">Managing Director &amp; CEO, Mandhana Pharmaceuticals</p>
                 </div>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors group"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors group shrink-0 self-start sm:self-auto"
                 >
-                  Learn About Our Journey
-                  <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                  Our Journey
+                  <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>
+
           </div>
         </div>
       </section>
