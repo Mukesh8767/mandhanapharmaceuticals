@@ -263,68 +263,68 @@ export default async function Home() {
       )}
 
       {/* ── CEO MESSAGE SECTION ── */}
-      <section className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white py-12 px-4 overflow-hidden relative">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(20,184,166,0.07),transparent_60%)] pointer-events-none" />
-        <div className="max-w-5xl mx-auto relative z-10">
+      <section className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-950 text-white py-16 md:py-24 px-6 md:px-8 overflow-hidden relative">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_right,rgba(20,184,166,0.08),transparent_60%)] pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative z-10">
 
           {/* Section label */}
-          <div className="flex justify-center mb-7">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-[10px] font-bold tracking-widest uppercase">
+          <div className="flex justify-center mb-10">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-bold tracking-widest uppercase">
               Leadership Message
             </span>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center md:items-stretch gap-8 md:gap-10">
+          <div className="flex flex-col md:flex-row items-center md:items-stretch gap-10 md:gap-14">
 
-            {/* CEO Photo — compact */}
-            <div className="flex-shrink-0 flex flex-col items-center gap-3">
+            {/* CEO Photo — premium card */}
+            <div className="flex-shrink-0 flex flex-col items-center gap-4">
               <div className="relative group">
-                <div className="absolute -inset-1 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-2xl blur opacity-20 group-hover:opacity-35 transition duration-700" />
-                <div className="relative w-36 h-44 md:w-44 md:h-56 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-500 rounded-2xl blur-md opacity-30 group-hover:opacity-55 transition duration-700" />
+                <div className="relative w-52 h-64 md:w-68 md:h-84 rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
                   <img
                     src="/Managing firectr and ceo.png"
                     alt="Sunil Jagdishprasad Mandhana – Managing Director & CEO"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* subtle gradient overlay at bottom */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
                 </div>
               </div>
-              <div className="text-center">
-                <p className="text-white font-bold text-sm leading-tight">Sunil J. Mandhana</p>
-                <p className="text-teal-400 text-[10px] font-semibold uppercase tracking-wider mt-0.5">MD &amp; CEO</p>
+              <div className="text-center mt-1">
+                <p className="text-white font-extrabold text-base md:text-lg leading-tight">Sunil J. Mandhana</p>
+                <p className="text-teal-400 text-xs font-bold uppercase tracking-wider mt-1">MD &amp; CEO</p>
               </div>
             </div>
 
             {/* Thin vertical rule */}
-            <div className="hidden md:block w-px self-stretch bg-gradient-to-b from-transparent via-slate-600/50 to-transparent" />
+            <div className="hidden md:block w-px self-stretch bg-gradient-to-b from-transparent via-teal-500/20 to-transparent" />
 
             {/* Message content */}
-            <div className="flex-1 flex flex-col justify-center gap-5">
-              <div className="relative pl-5 border-l-[3px] border-teal-500">
-                <span className="absolute -top-4 -left-0.5 text-6xl text-teal-500/10 font-serif leading-none select-none">"</span>
-                <p className="text-slate-200 text-base sm:text-[17px] font-medium italic leading-relaxed">
+            <div className="flex-1 flex flex-col justify-center gap-6">
+              <div className="relative pl-6 md:pl-8 border-l-4 border-teal-500">
+                <span className="absolute -top-8 left-1 text-7xl text-teal-400/20 font-serif leading-none select-none">“</span>
+                <p className="text-slate-100 text-lg sm:text-[20px] font-semibold italic leading-relaxed">
                   Since 1989, Mandhana Pharmaceuticals has been committed to bridging the gap between quality healthcare and global accessibility — supplying WHO-GMP compliant formulations across India and the globe.
                 </p>
               </div>
 
-              <p className="text-slate-400 text-sm leading-relaxed">
+              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
                 Under our guiding principle of{' '}
-                <strong className="text-white">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong>
+                <strong className="text-white font-semibold">&ldquo;Satisfaction and Growth through Customer Service, Product Quality and Innovation&rdquo;</strong>
                 , we build lasting partnerships with healthcare providers, wholesalers and manufacturers worldwide.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-slate-800/80">
                 <div>
-                  <p className="text-white font-bold text-sm">Sunil Jagdishprasad Mandhana</p>
-                  <p className="text-slate-500 text-[11px] mt-0.5">Managing Director &amp; CEO, Mandhana Pharmaceuticals</p>
+                  <p className="text-white font-extrabold text-base md:text-lg">Sunil Jagdishprasad Mandhana</p>
+                  <p className="text-slate-400 text-xs md:text-sm mt-0.5">Managing Director &amp; CEO, Mandhana Pharmaceuticals</p>
                 </div>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-teal-400 hover:text-teal-300 transition-colors group shrink-0 self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors group shrink-0 self-start sm:self-auto"
                 >
                   Our Journey
-                  <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
               </div>
             </div>

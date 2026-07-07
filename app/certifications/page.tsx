@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Certifications & Licenses | Mandhana Pharmaceuticals Nagpur',
-  description: 'View the Drug Distribution Licenses (20B/MH/NAG/169674, 21B/MH/NAG/169675), GST (27ABFPM0767A1ZU), and WHO-GMP compliance credentials of Mandhana Pharmaceuticals, Nagpur.',
+  description: 'View the Drug Distribution Licenses (20B/MH/NAG/169674, 21B/MH/NAG/169675), GST (27ABFPM0767A1ZU), IndiaMART Trust Seal, and WHO-GMP compliance credentials of Mandhana Pharmaceuticals, Nagpur.',
 };
 
 const credentials = [
@@ -43,6 +43,13 @@ const credentials = [
     status: 'Active',
     color: 'blue',
     file: '/IEC RENEWAL.pdf',
+  },
+  {
+    title: 'IndiaMART Trust Seal Verification',
+    desc: 'Certified as an IndiaMART Verified Seller with the prestigious Trust Seal, validating our physical location, registration legitimacy, and operational reliability.',
+    status: 'Verified',
+    color: 'teal',
+    file: '/TrustSeal_certificate (5).pdf',
   },
 ];
 
@@ -138,7 +145,7 @@ export default function Certifications() {
 
       {/* Official Documents Downloads */}
       <section className="bg-slate-100/50 border-b border-slate-200 py-16 px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl font-extrabold text-slate-900 text-center mb-2">
             Regulatory & Verification Downloads
           </h2>
@@ -146,7 +153,7 @@ export default function Certifications() {
             Directly access, view, or download copies of our official licenses and registrations below.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 name: 'FDA Drug Licenses',
@@ -165,6 +172,12 @@ export default function Certifications() {
                 subtitle: 'Import Export Code Renewal',
                 path: '/IEC RENEWAL.pdf',
                 size: '63 KB',
+              },
+              {
+                name: 'IndiaMART Trust Seal',
+                subtitle: 'Verified Seller Certificate',
+                path: '/TrustSeal_certificate (5).pdf',
+                size: '66 KB',
               },
             ].map((doc) => (
               <div key={doc.name} className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-all group">
