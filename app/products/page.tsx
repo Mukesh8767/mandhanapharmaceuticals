@@ -85,7 +85,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         }
         return prodScope === targetScope;
       });
-      totalProducts = products.length;
+      totalProducts = res.total || 0;
     } else {
       products = allProducts;
       totalProducts = res.total || 0;
